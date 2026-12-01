@@ -71,6 +71,12 @@
     });
   }
 
+  function detailLink(n) {
+    return n.detailUrl
+      ? ' <a href="' + esc(n.detailUrl) + '" style="font-weight:700;white-space:nowrap">詳細記事を読む &#8250;</a>'
+      : "";
+  }
+
   function cardHTML(n) {
     return "" +
       '<article' + (isNew(n.postedAt || n.date) ? ' class="is-new"' : (n.pickup ? ' class="is-pickup"' : "")) + '>' +
@@ -81,7 +87,7 @@
           (n.pickup ? '<span class="badge-pickup">再掲</span>' : "") +
         '</div>' +
         '<h3>' + esc(n.title) + '</h3>' +
-        '<p>' + esc(n.summary) + '</p>' +
+        '<p>' + esc(n.summary) + detailLink(n) + '</p>' +
         (n.hint ? '<div class="hint"><b class="h">注目ポイント：</b>' + esc(n.hint) + '</div>' : "") +
         (n.terms && n.terms.length
           ? '<div class="terms"><span class="t-title">用語解説</span>' +
@@ -159,7 +165,7 @@
     el.innerHTML = "" +
       '<span class="tn-label">☀ 今日のトップニュース</span>' +
       '<h2>' + esc(n.title) + '</h2>' +
-      '<div class="tn-summary">' + esc(n.summary) + '</div>' +
+      '<div class="tn-summary">' + esc(n.summary) + detailLink(n) + '</div>' +
       '<div class="tn-reason"><b>注目ポイント：</b>' + esc(n.topReason) + '</div>' +
       '<div class="tn-src">出典：<a href="' + esc(n.source.url) + '" target="_blank" rel="noopener">' + esc(n.source.label) + '</a></div>';
   }
